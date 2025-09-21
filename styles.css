@@ -1,0 +1,280 @@
+:root {
+  --bg-color: linear-gradient(145deg, #f7f9fc, #dde1e7);
+  --primary-color: #f0f2f5;
+  --display-bg-color: #e9ecf1;
+  --text-color: #3d4a5e;
+  --shadow-light: #ffffff;
+  --shadow-dark: #d3d6de;
+  --operator-color: #4854c7;
+  --special-operator-color: #3d8bfd;
+  --equals-bg: linear-gradient(145deg, #535fdd, #454fba);
+  --equals-text-color: #ffffff;
+  --memory-btn-color: #27ae60;
+  --clear-btn-color: #e74c3c;
+  --transition-speed: 0.2s;
+}
+
+.dark-mode {
+  --bg-color: linear-gradient(145deg, #282c34, #21252b);
+  --primary-color: #252930;
+  --display-bg-color: #20242a;
+  --text-color: #cdd3dc;
+  --shadow-light: rgba(255, 255, 255, 0.07);
+  --shadow-dark: rgba(0, 0, 0, 0.4);
+  --operator-color: #ffc107;
+  --special-operator-color: #3d8bfd;
+  --equals-bg: linear-gradient(145deg, #ffca28, #f5b700);
+  --equals-text-color: #252930;
+  --memory-btn-color: #2ecc71;
+  --clear-btn-color: #ff6b6b;
+}
+
+body {
+  font-family: "Orbitron", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: var(--bg-color);
+  color: var(--text-color);
+  transition: background-image var(--transition-speed) ease-out,
+    color var(--transition-speed) ease-out;
+}
+
+.top-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 15px;
+  z-index: 1000;
+}
+
+.control-btn {
+  cursor: pointer;
+  font-size: 1.8rem;
+  color: var(--text-color);
+  transition: color var(--transition-speed) ease-out, transform 0.2s ease-out;
+}
+
+.control-btn:hover {
+  transform: scale(1.1);
+  color: var(--operator-color);
+}
+
+.calculator {
+  width: 95%;
+  max-width: 480px;
+  padding: 30px;
+  border-radius: 35px;
+  background-color: var(--primary-color);
+  box-shadow: 20px 20px 60px var(--shadow-dark),
+    -20px -20px 60px var(--shadow-light);
+  transition: background-color var(--transition-speed) ease-out,
+    box-shadow var(--transition-speed) ease-out;
+}
+
+.display-container {
+  width: 100%;
+  padding: 15px 20px;
+  margin-bottom: 30px;
+  background-color: var(--display-bg-color);
+  border-radius: 20px;
+  text-align: right;
+  box-shadow: inset 8px 8px 16px var(--shadow-dark),
+    inset -8px -8px 16px var(--shadow-light);
+  transition: background-color var(--transition-speed) ease-out,
+    box-shadow var(--transition-speed) ease-out;
+}
+
+.display-container.error-flash {
+  animation: error-flash-anim 0.5s ease-in-out;
+}
+
+#history {
+  height: 25px;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  opacity: 0.6;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#display {
+  width: 100%;
+  height: 55px;
+  border: none;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 2.5rem;
+  font-weight: 700;
+  text-align: right;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+  transition: all var(--transition-speed) ease-out;
+}
+
+#display.font-medium {
+  font-size: 2rem;
+}
+#display.font-small {
+  font-size: 1.5rem;
+}
+#display:focus {
+  outline: none;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+
+.btn {
+  height: 55px;
+  border-radius: 18px;
+  border: none;
+  background-color: var(--primary-color);
+  font-size: 1.1rem;
+  font-family: "Orbitron", sans-serif;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 6px 6px 12px var(--shadow-dark),
+    -6px -6px 12px var(--shadow-light);
+  transition: all 0.1s ease-out;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 8px 8px 16px var(--shadow-dark),
+    -8px -8px 16px var(--shadow-light);
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 4px 4px 8px var(--shadow-dark),
+    inset -4px -4px 8px var(--shadow-light);
+  font-size: 1.08rem;
+}
+
+.btn.operator {
+  color: var(--operator-color);
+  font-weight: 500;
+}
+.btn.special-operator {
+  color: var(--special-operator-color);
+  font-weight: 500;
+}
+.btn.memory-btn {
+  color: var(--memory-btn-color);
+}
+
+.btn.all-clear,
+.btn.backspace-btn {
+  color: var(--clear-btn-color);
+}
+
+.btn.equals {
+  grid-column: span 2;
+  background-image: var(--equals-bg);
+  color: var(--equals-text-color);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+.btn.equals:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+  box-shadow: 8px 8px 16px var(--shadow-dark);
+}
+.btn.equals:active {
+  transform: translateY(1px);
+  opacity: 1;
+  box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.history-panel {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 320px;
+  height: 100%;
+  background-image: var(--bg-color);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-left: 1px solid var(--shadow-light);
+  box-shadow: -10px 0 25px var(--shadow-dark);
+  z-index: 999;
+  transition: right 0.4s ease-in-out,
+    background-image var(--transition-speed) ease-out;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  padding-top: 80px;
+}
+
+.history-panel.show {
+  right: 0;
+}
+.history-panel h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--operator-color);
+}
+
+#history-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+#history-list li {
+  padding: 12px;
+  border-bottom: 1px solid var(--shadow-dark);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+#history-list li:hover {
+  background-color: var(--shadow-dark);
+}
+.dark-mode #history-list li:hover {
+  background-color: var(--shadow-light);
+}
+
+#history-list .expression {
+  display: block;
+  opacity: 0.7;
+  word-wrap: break-word;
+}
+#history-list .result {
+  display: block;
+  font-weight: bold;
+  font-size: 1.1em;
+  word-wrap: break-word;
+}
+
+#clear-history {
+  margin-top: 15px;
+  background-color: var(--clear-btn-color);
+  color: white;
+  border: none;
+}
+
+@keyframes error-flash-anim {
+  0%,
+  100% {
+    background-color: var(--primary-color);
+  }
+  50% {
+    background-color: var(--clear-btn-color);
+  }
+}
